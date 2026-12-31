@@ -1,0 +1,56 @@
+{
+  "title": "US Safety Recall Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Government Recall Agencies",
+      "type": "array",
+      "description": "Select which official U.S. recall feeds to query.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["cpsc", "fda_food", "fda_drug", "fda_device", "nhtsa_vehicle"]
+      },
+      "default": ["cpsc", "fda_food", "fda_drug"]
+    },
+    "keyword": {
+      "title": "Keyword / Brand Filter (Optional)",
+      "type": "string",
+      "description": "Filter recalls containing this brand, product, or hazard keyword (e.g., battery, stroller, salmonella, Toyota).",
+      "default": ""
+    },
+    "startDate": {
+      "title": "Start Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Earliest recall date to include (used by CPSC & FDA feeds).",
+      "default": "2026-09-01"
+    },
+    "vehicleMake": {
+      "title": "Vehicle Make (For NHTSA)",
+      "type": "string",
+      "description": "Vehicle make when nhtsa_vehicle is enabled (e.g., Toyota, Ford, Honda).",
+      "default": "Toyota"
+    },
+    "vehicleModel": {
+      "title": "Vehicle Model (For NHTSA)",
+      "type": "string",
+      "description": "Vehicle model when nhtsa_vehicle is enabled (e.g., Camry, F-150, Civic).",
+      "default": "Camry"
+    },
+    "vehicleYear": {
+      "title": "Vehicle Model Year (For NHTSA)",
+      "type": "integer",
+      "minimum": 1980,
+      "maximum": 2028,
+      "default": 2024
+    },
+    "maxResults": {
+      "title": "Max Total Recall Records",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 40
+    }
+  }
+}

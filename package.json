@@ -1,0 +1,14 @@
+{
+  "name": "us-safety-recall-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Unified U.S. Safety Recall API Actor pulling live structured recalls from official CPSC, FDA (Food, Drug, Medical Device), and NHTSA vehicle databases.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

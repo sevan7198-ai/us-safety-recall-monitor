@@ -1,0 +1,41 @@
+{
+  "actorSpecification": 1,
+  "name": "us-safety-recall-monitor",
+  "title": "US Safety Recall Monitor (FDA, CPSC & NHTSA)",
+  "description": "Query live, normalized U.S. product, food, drug, medical device, and vehicle safety recalls directly from official CPSC, openFDA, and NHTSA government APIs. Built for e-commerce compliance, resellers, and AI agents (MCP ready).",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Normalized US Safety Recalls",
+      "views": {
+        "overview": {
+          "title": "Recall Feed",
+          "transformation": {
+            "fields": ["agency", "recallDate", "recallNumber", "brandOrManufacturer", "productTitle", "severity", "hazardSummary", "sourceUrl"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "agency": { "label": "Agency", "format": "text" },
+              "recallDate": { "label": "Date", "format": "text" },
+              "recallNumber": { "label": "Recall #", "format": "text" },
+              "brandOrManufacturer": { "label": "Brand / Maker", "format": "text" },
+              "productTitle": { "label": "Product", "format": "text" },
+              "severity": { "label": "Severity", "format": "text" },
+              "hazardSummary": { "label": "Hazard / Reason", "format": "text" },
+              "sourceUrl": { "label": "Official Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
